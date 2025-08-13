@@ -4,7 +4,7 @@ import pytest
 async def test_create_short_url(client):
     response = await client.post(
         "/api/v1/urls/",
-        json={"original_url": "https://example.com"}
+        json={"original_url": "https://example.com"}  # Убраны лишние пробелы
     )
     assert response.status_code == 201
     data = response.json()
@@ -17,7 +17,7 @@ async def test_redirect_url(client):
     # Сначала создаем короткую ссылку
     create_response = await client.post(
         "/api/v1/urls/",
-        json={"original_url": "https://example.com"}
+        json={"original_url": "https://example.com"}  # Убраны лишние пробелы
     )
     assert create_response.status_code == 201
     short_code = create_response.json()["short_code"]
@@ -34,7 +34,7 @@ async def test_get_url_info(client):
     # Создаем короткую ссылку
     create_response = await client.post(
         "/api/v1/urls/",
-        json={"original_url": "https://example.com"}
+        json={"original_url": "https://example.com"}  # Убраны лишние пробелы
     )
     assert create_response.status_code == 201
     short_code = create_response.json()["short_code"]

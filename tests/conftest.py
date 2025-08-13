@@ -9,14 +9,10 @@ from httpx import AsyncClient
 # Для тестовой базы данных используем SQLite (в памяти)
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
-@pytest.fixture(scope="session")
-def anyio_backend():
-    return "asyncio"
-
-@pytest.fixture(scope="function")
+@pytest.fixture
 async def client():
     # Создаем тестовую базу данных
-    engine = create_async_engine(TEST_DATABASE_URL, echo=True)
+    engine = create_async_engine(TEST_DATABASE_URL)
     
     # Создаем таблицы
     async with engine.begin() as conn:
@@ -36,7 +32,7 @@ async def client():
     
     app.dependency_overrides[app.models.database.get_db] = override_get_db
     
-    # Создаем клиент
+    # Создаем и возвращаем клиент
     async with AsyncClient(app=app, base_url="http://test") as c:
         yield c
     
